@@ -1,0 +1,77 @@
+@model Order
+@{
+    ViewData["Title"] = "Finalizare comanda";
+    var cart = ViewBag.Cart as CartViewModel;
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4">Finalizare comanda</h1>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form asp-action="Checkout" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="City" class="form-label"></label>
+                    <input asp-for="City" class="form-control" />
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Notes" class="form-label"></label>
+                    <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Optional"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-brand btn-lg w-100">
+                    <i class="fa-solid fa-check me-2"></i>Plaseaza comanda (plata ramburs)
+                </button>
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card p-3">
+                <h5>Rezumatul comenzii</h5>
+                <ul class="list-group list-group-flush">
+                    @if (cart != null)
+                    {
+                        foreach (var line in cart.Lines)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>@line.ProductName x @line.Quantity</span>
+                                <span>@line.LineTotal.ToString("N2") RON</span>
+                            </li>
+                        }
+                    }
+                </ul>
+                <div class="d-flex justify-content-between mt-3">
+                    <strong>Total</strong>
+                    <strong class="price-tag">@(cart?.Total.ToString("N2") ?? "0") RON</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

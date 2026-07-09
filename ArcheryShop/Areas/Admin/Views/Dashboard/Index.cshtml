@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var totalProducts = (int)ViewBag.TotalProducts;
+    var totalCategories = (int)ViewBag.TotalCategories;
+    var totalOrders = (int)ViewBag.TotalOrders;
+    var totalRevenue = (decimal)ViewBag.TotalRevenue;
+    var lowStock = ViewBag.LowStockProducts as List<Product>;
+    var recentOrders = ViewBag.RecentOrders as List<Order>;
+}
+
+<h1 class="h3 mb-4">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <span class="text-muted small">Produse</span>
+            <span class="h3 mb-0">@totalProducts</span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <span class="text-muted small">Categorii</span>
+            <span class="h3 mb-0">@totalCategories</span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <span class="text-muted small">Comenzi</span>
+            <span class="h3 mb-0">@totalOrders</span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <span class="text-muted small">Venit total</span>
+            <span class="h3 mb-0">@totalRevenue.ToString("N2") RON</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card p-3">
+            <h5>Comenzi recente</h5>
+            @if (recentOrders == null || !recentOrders.Any())
+            {
+                <p class="text-muted mb-0">Nu exista comenzi inca.</p>
+            }
+            else
+            {
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Nr.</th><th>Data</th><th>Status</th><th>Total</th></tr></thead>
+                    <tbody>
+                        @foreach (var order in recentOrders)
+                        {
+                            <tr>
+                                <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">#@order.Id</a></td>
+                                <td>@order.OrderDate.ToString("dd.MM.yyyy")</td>
+                                <td><span class="badge bg-info text-dark">@order.Status</span></td>
+                                <td>@order.TotalAmount.ToString("N2") RON</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card p-3">
+            <h5>Produse cu stoc redus</h5>
+            @if (lowStock == null || !lowStock.Any())
+            {
+                <p class="text-muted mb-0">Toate produsele au stoc suficient.</p>
+            }
+            else
+            {
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Produs</th><th>Stoc</th></tr></thead>
+                    <tbody>
+                        @foreach (var product in lowStock)
+                        {
+                            <tr>
+                                <td><a asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id">@product.Name</a></td>
+                                <td><span class="badge bg-warning text-dark">@product.Stock</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

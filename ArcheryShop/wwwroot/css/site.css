@@ -1,0 +1,106 @@
+:root {
+    --brand-dark: #1f2a1a;
+    --brand-green: #2f4b25;
+    --brand-accent: #c98a2c;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: #f7f6f2;
+    color: #24291f;
+}
+
+.shop-navbar {
+    background-color: var(--brand-dark);
+}
+
+.shop-footer {
+    background-color: var(--brand-dark);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -8px;
+    font-size: 0.65rem;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--brand-green), var(--brand-dark));
+    color: #fff;
+    padding: 4rem 0;
+    border-radius: 0 0 24px 24px;
+}
+
+.hero-banner h1 {
+    font-weight: 700;
+}
+
+.category-card {
+    transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    border: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-card {
+    border: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
+
+.price-tag {
+    color: var(--brand-accent);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.badge-featured {
+    background-color: var(--brand-accent);
+}
+
+.btn-brand {
+    background-color: var(--brand-green);
+    border-color: var(--brand-green);
+    color: #fff;
+}
+
+.btn-brand:hover {
+    background-color: var(--brand-dark);
+    border-color: var(--brand-dark);
+    color: #fff;
+}
+
+.admin-sidebar {
+    background-color: var(--brand-dark);
+    min-height: 100vh;
+}
+
+.admin-sidebar a {
+    color: #e7e7e2;
+}
+
+.admin-sidebar a.active, .admin-sidebar a:hover {
+    background-color: var(--brand-green);
+    color: #fff;
+}
+
+.stat-card {
+    border-left: 4px solid var(--brand-accent);
+}

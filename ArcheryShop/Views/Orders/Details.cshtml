@@ -1,0 +1,59 @@
+@model Order
+@{
+    ViewData["Title"] = $"Comanda #{Model.Id}";
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4">Comanda #@Model.Id</h1>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Date livrare</h5>
+                <p class="mb-1"><strong>@Model.FullName</strong></p>
+                <p class="mb-1">@Model.Address, @Model.City</p>
+                <p class="mb-1">@Model.PhoneNumber</p>
+                <p class="mb-0">@Model.Email</p>
+                @if (!string.IsNullOrEmpty(Model.Notes))
+                {
+                    <p class="mt-2 text-muted">Observatii: @Model.Notes</p>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Detalii comanda</h5>
+                <p class="mb-1">Data: @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+                <p class="mb-1">Status: <span class="badge bg-info text-dark">@Model.Status</span></p>
+                <p class="mb-0">Total: <span class="price-tag">@Model.TotalAmount.ToString("N2") RON</span></p>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-4">Produse comandate</h5>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Produs</th>
+                    <th>Pret unitar</th>
+                    <th>Cantitate</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.UnitPrice.ToString("N2") RON</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.LineTotal.ToString("N2") RON</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a class="btn btn-outline-secondary" asp-action="Index">Inapoi la comenzile mele</a>
+</div>

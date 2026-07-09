@@ -1,0 +1,23 @@
+@model Product
+@{
+    ViewData["Title"] = "Sterge produs";
+}
+
+<h1 class="h3 mb-4">Sterge produs</h1>
+
+<div class="card p-4" style="max-width:600px;">
+    <p>Esti sigur ca vrei sa stergi produsul <strong>@Model.Name</strong> din categoria <strong>@Model.Category?.Name</strong>?</p>
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <img src="@Model.ImageUrlOrPlaceholder" style="width:80px;height:80px;object-fit:cover;border-radius:6px;" alt="@Model.Name" />
+        <div>
+            <div class="fw-semibold">@Model.Name</div>
+            <div class="text-muted">@Model.Price.ToString("N2") RON</div>
+        </div>
+    </div>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash me-1"></i>Confirma stergerea</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Anuleaza</a>
+    </form>
+</div>

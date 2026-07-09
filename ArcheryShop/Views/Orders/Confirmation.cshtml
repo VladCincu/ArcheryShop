@@ -1,0 +1,15 @@
+@model Order
+@{
+    ViewData["Title"] = "Comanda confirmata";
+}
+
+<div class="container py-5 text-center">
+    <i class="fa-solid fa-circle-check fa-4x text-success mb-3"></i>
+    <h1 class="h3">Multumim, comanda ta a fost inregistrata!</h1>
+    <p class="lead">Numarul comenzii tale este <strong>#@Model.Id</strong>.</p>
+    <p>Vei fi contactat la <strong>@Model.PhoneNumber</strong> pentru confirmarea livrarii.</p>
+    <div class="mt-4">
+        <a class="btn btn-brand" asp-action="Details" asp-route-id="@Model.Id">Vezi detalii comanda</a>
+        <a class="btn btn-outline-secondary" asp-controller="Products" asp-action="Index">Continua cumparaturile</a>
+    </div>
+</div>

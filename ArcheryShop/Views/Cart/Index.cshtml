@@ -1,0 +1,75 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Cosul meu";
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4"><i class="fa-solid fa-cart-shopping me-2"></i>Cosul meu</h1>
+
+    @if (!Model.Lines.Any())
+    {
+        <div class="alert alert-info">
+            Cosul tau este gol. <a asp-controller="Products" asp-action="Index">Descopera produsele noastre</a>.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Produs</th>
+                        <th>Pret unitar</th>
+                        <th style="width:140px">Cantitate</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in Model.Lines)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@line.ImageUrl" alt="@line.ProductName" style="width:64px;height:64px;object-fit:cover;border-radius:6px;">
+                                    <a class="text-decoration-none text-dark fw-semibold" asp-controller="Products" asp-action="Details" asp-route-id="@line.ProductId">@line.ProductName</a>
+                                </div>
+                            </td>
+                            <td>@line.UnitPrice.ToString("N2") RON</td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="d-flex gap-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@line.ProductId" />
+                                    <input type="number" name="quantity" value="@line.Quantity" min="1" class="form-control form-control-sm" style="width:70px">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary" title="Actualizeaza"><i class="fa-solid fa-rotate"></i></button>
+                                </form>
+                            </td>
+                            <td class="fw-semibold">@line.LineTotal.ToString("N2") RON</td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="Remove" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@line.ProductId" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Elimina"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3">
+            <form asp-controller="Cart" asp-action="Clear" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-secondary"><i class="fa-solid fa-broom me-1"></i>Goleste cosul</button>
+            </form>
+
+            <div class="text-end">
+                <h4>Total: <span class="price-tag">@Model.Total.ToString("N2") RON</span></h4>
+                <a class="btn btn-brand btn-lg mt-2" asp-controller="Orders" asp-action="Checkout">
+                    Finalizeaza comanda <i class="fa-solid fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    }
+</div>

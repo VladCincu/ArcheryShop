@@ -1,0 +1,83 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var related = ViewBag.RelatedProducts as List<Product>;
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Acasa</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index">Produse</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" asp-route-categoryId="@Model.CategoryId">@Model.Category?.Name</a></li>
+            <li class="breadcrumb-item active">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <img src="@Model.ImageUrlOrPlaceholder" class="img-fluid rounded shadow-sm" alt="@Model.Name">
+        </div>
+        <div class="col-md-6">
+            <h1 class="h2">@Model.Name</h1>
+            @if (!string.IsNullOrEmpty(Model.Brand))
+            {
+                <p class="text-muted mb-1">Producator: <strong>@Model.Brand</strong></p>
+            }
+            @if (!string.IsNullOrEmpty(Model.Sku))
+            {
+                <p class="text-muted small">Cod produs: @Model.Sku</p>
+            }
+            <p class="price-tag display-6">@Model.Price.ToString("N2") RON</p>
+
+            @if (Model.Stock <= 0)
+            {
+                <span class="badge bg-secondary mb-3">Stoc epuizat</span>
+            }
+            else if (Model.Stock <= 5)
+            {
+                <span class="badge bg-warning text-dark mb-3">Doar @Model.Stock bucati in stoc</span>
+            }
+            else
+            {
+                <span class="badge bg-success mb-3">In stoc</span>
+            }
+
+            <p>@Model.Description</p>
+
+            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex align-items-end gap-2 mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@Url.Action("Details", "Products", new { id = Model.Id })" />
+                <div>
+                    <label class="form-label mb-0">Cantitate</label>
+                    <input type="number" name="quantity" value="1" min="1" max="@(Model.Stock > 0 ? Model.Stock : 1)" class="form-control" style="width:100px" />
+                </div>
+                <button type="submit" class="btn btn-brand btn-lg" @(Model.Stock <= 0 ? "disabled" : "")>
+                    <i class="fa-solid fa-cart-plus me-2"></i>Adauga in cos
+                </button>
+            </form>
+        </div>
+    </div>
+
+    @if (related != null && related.Any())
+    {
+        <h3 class="mt-5 mb-3">Produse similare</h3>
+        <div class="row g-4">
+            @foreach (var p in related)
+            {
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card product-card">
+                        <a asp-action="Details" asp-route-id="@p.Id">
+                            <img src="@p.ImageUrlOrPlaceholder" class="card-img-top" alt="@p.Name">
+                        </a>
+                        <div class="card-body">
+                            <h6><a class="text-decoration-none text-dark" asp-action="Details" asp-route-id="@p.Id">@p.Name</a></h6>
+                            <p class="price-tag mb-0">@p.Price.ToString("N2") RON</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

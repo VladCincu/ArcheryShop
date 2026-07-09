@@ -1,0 +1,53 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Comenzi";
+    var selectedStatus = ViewBag.SelectedStatus as OrderStatus?;
+}
+
+<h1 class="h3 mb-4">Comenzi</h1>
+
+<form method="get" class="d-flex gap-2 mb-3" style="max-width:300px;">
+    <select name="status" class="form-select" onchange="this.form.submit()">
+        <option value="">Toate statusurile</option>
+        @foreach (var status in Enum.GetValues<OrderStatus>())
+        {
+            <option value="@status" selected="@(selectedStatus == status)">@status</option>
+        }
+    </select>
+</form>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Nr.</th>
+                    <th>Client</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>#@order.Id</td>
+                        <td>@order.FullName</td>
+                        <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td><span class="badge bg-info text-dark">@order.Status</span></td>
+                        <td>@order.TotalAmount.ToString("N2") RON</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@order.Id">Detalii</a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted">Nu exista comenzi.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

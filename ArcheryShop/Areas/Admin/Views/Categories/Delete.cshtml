@@ -1,0 +1,27 @@
+@model Category
+@{
+    ViewData["Title"] = "Sterge categorie";
+}
+
+<h1 class="h3 mb-4">Sterge categorie</h1>
+
+<div class="card p-4" style="max-width:600px;">
+    @if (Model.Products.Any())
+    {
+        <div class="alert alert-warning">
+            Aceasta categorie contine <strong>@Model.Products.Count</strong> produse si nu poate fi stearsa.
+            Muta sau sterge mai intai produsele din aceasta categorie.
+        </div>
+        <a class="btn btn-outline-secondary" asp-action="Index">Inapoi</a>
+    }
+    else
+    {
+        <p>Esti sigur ca vrei sa stergi categoria <strong>@Model.Name</strong>?</p>
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash me-1"></i>Confirma stergerea</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Anuleaza</a>
+        </form>
+    }
+</div>

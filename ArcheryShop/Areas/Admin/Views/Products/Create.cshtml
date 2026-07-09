@@ -1,0 +1,17 @@
+@model Product
+@{
+    ViewData["Title"] = "Adauga produs";
+}
+
+<h1 class="h3 mb-4">Adauga produs nou</h1>
+
+<div class="card p-4">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <partial name="_Form" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,68 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Acasa";
+    var categories = ViewBag.Categories as List<Category>;
+}
+
+<section class="hero-banner mb-5">
+    <div class="container text-center">
+        <h1 class="display-4">Echipamentul potrivit pentru fiecare tragere</h1>
+        <p class="lead">Arcuri, sageti, tolbe si accesorii pentru incepatori, amatori si competitori.</p>
+        <a class="btn btn-lg btn-brand mt-2" asp-controller="Products" asp-action="Index">
+            <i class="fa-solid fa-bag-shopping me-2"></i>Descopera produsele
+        </a>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="mb-4">Categorii</h2>
+    <div class="row g-3 mb-5">
+        @if (categories != null)
+        {
+            foreach (var cat in categories)
+            {
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a class="text-decoration-none text-dark" asp-controller="Products" asp-action="Index" asp-route-categoryId="@cat.Id">
+                        <div class="card category-card text-center p-3 h-100">
+                            <i class="fa-solid fa-bullseye fa-2x mb-2" style="color:#c98a2c;"></i>
+                            <div class="fw-semibold">@cat.Name</div>
+                        </div>
+                    </a>
+                </div>
+            }
+        }
+    </div>
+
+    <h2 class="mb-4">Produse recomandate</h2>
+    <div class="row g-4 mb-5">
+        @if (!Model.Any())
+        {
+            <p class="text-muted">Nu exista inca produse recomandate.</p>
+        }
+        @foreach (var product in Model)
+        {
+            <div class="col-sm-6 col-lg-3">
+                <div class="card product-card">
+                    <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
+                        <img src="@product.ImageUrlOrPlaceholder" class="card-img-top" alt="@product.Name">
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge badge-featured text-white mb-2 align-self-start">Recomandat</span>
+                        <h5 class="card-title">
+                            <a class="text-decoration-none text-dark" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+                        </h5>
+                        <p class="price-tag mb-3">@product.Price.ToString("N2") RON</p>
+                        <form asp-controller="Cart" asp-action="Add" method="post" class="mt-auto">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button type="submit" class="btn btn-brand w-100" @(product.Stock <= 0 ? "disabled" : "")>
+                                <i class="fa-solid fa-cart-plus me-1"></i> Adauga in cos
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

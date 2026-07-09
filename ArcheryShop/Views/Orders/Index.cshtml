@@ -1,0 +1,41 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Comenzile mele";
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4">Comenzile mele</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Nu ai plasat inca nicio comanda. <a asp-controller="Products" asp-action="Index">Incepe cumparaturile</a>.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Nr. comanda</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+                            <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td><span class="badge bg-info text-dark">@order.Status</span></td>
+                            <td>@order.TotalAmount.ToString("N2") RON</td>
+                            <td><a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@order.Id">Detalii</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

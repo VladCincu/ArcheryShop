@@ -1,0 +1,42 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Categorii";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Categorii</h1>
+    <a class="btn btn-brand" asp-action="Create"><i class="fa-solid fa-plus me-1"></i>Adauga categorie</a>
+</div>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Nume</th>
+                    <th>Descriere</th>
+                    <th>Produse</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cat in Model)
+                {
+                    <tr>
+                        <td>@cat.Name</td>
+                        <td class="text-muted small">@cat.Description</td>
+                        <td><span class="badge bg-secondary">@cat.Products.Count</span></td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@cat.Id"><i class="fa-solid fa-pen"></i></a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@cat.Id"><i class="fa-solid fa-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="4" class="text-center text-muted">Nu exista categorii.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

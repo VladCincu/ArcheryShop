@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Eroare";
+}
+
+<div class="container py-5 text-center">
+    <h1 class="display-5 text-danger"><i class="fa-solid fa-triangle-exclamation"></i> A aparut o eroare</h1>
+    <p class="lead">Ne pare rau, ceva nu a functionat corect.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p><small class="text-muted">ID cerere: <code>@Model.RequestId</code></small></p>
+    }
+    <a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">Inapoi la pagina principala</a>
+</div>

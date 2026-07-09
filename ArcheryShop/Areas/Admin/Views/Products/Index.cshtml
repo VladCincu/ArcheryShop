@@ -1,0 +1,67 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Produse";
+    var search = ViewBag.Search as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Produse</h1>
+    <a class="btn btn-brand" asp-action="Create"><i class="fa-solid fa-plus me-1"></i>Adauga produs</a>
+</div>
+
+<form method="get" class="d-flex gap-2 mb-3" style="max-width:400px;">
+    <input type="text" name="search" value="@search" class="form-control" placeholder="Cauta dupa nume..." />
+    <button type="submit" class="btn btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i></button>
+</form>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Imagine</th>
+                    <th>Nume</th>
+                    <th>Categorie</th>
+                    <th>Pret</th>
+                    <th>Stoc</th>
+                    <th>Recomandat</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td><img src="@product.ImageUrlOrPlaceholder" style="width:50px;height:50px;object-fit:cover;border-radius:4px;" alt="@product.Name" /></td>
+                        <td>@product.Name</td>
+                        <td>@product.Category?.Name</td>
+                        <td>@product.Price.ToString("N2") RON</td>
+                        <td>
+                            @if (product.Stock <= 0)
+                            {
+                                <span class="badge bg-secondary">0</span>
+                            }
+                            else if (product.Stock <= 5)
+                            {
+                                <span class="badge bg-warning text-dark">@product.Stock</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">@product.Stock</span>
+                            }
+                        </td>
+                        <td>@(product.IsFeatured ? "Da" : "Nu")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@product.Id"><i class="fa-solid fa-pen"></i></a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@product.Id"><i class="fa-solid fa-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted">Nu exista produse.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
